@@ -4,7 +4,7 @@ from collections import defaultdict
 from threading import Thread 
 import time
 
-app = Flask(_name_)
+app = Flask(__name__)
 
 # --- CONFIGURATION DU SEUIL DE SÉCURITÉ ---
 LIMIT_REQUETES = 5
@@ -131,5 +131,5 @@ def get_data():
     }
     return jsonify(data)
 
-if _name_ == '_main_':
+if __name__ == '_main_':
     app.run(debug=True, port=5000)
