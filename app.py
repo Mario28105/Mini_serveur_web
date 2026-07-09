@@ -4,7 +4,10 @@ from collections import defaultdict
 from threading import Thread 
 import time
 
+import database
+
 app = Flask(__name__)
+database.init_db()
 
 # --- CONFIGURATION DU SEUIL DE SÉCURITÉ ---
 LIMIT_REQUETES = 5
@@ -37,12 +40,14 @@ def envoyer_alerte_temps_reel(ip, type_attaque, details):
     msg_alerte = f"ALERTE SÉCURITÉ [{type_attaque}]: IP {ip} - {details}"
     print(f"\n[EN DIRECT] {msg_alerte}\n")
     logging.error(msg_alerte)
+    database.log_alerte(ip, type_attaque, details)
 
 
 def bloquer_ip(ip, type_attaque, details):
     """Bloque une IP et déclenche l'alerte"""
     temps_actuel = time.time()
     ip_bloquees[ip] = temps_actuel + TEMPS_BLOCAGE
+    database.incrementer_bloques()
     Thread(target=envoyer_alerte_temps_reel, args=(ip, type_attaque, details)).start()
 
 
@@ -96,6 +101,9 @@ def detecter_anomalies_reponses(response):
     ip = request.remote_addr
     temps_actuel = time.time()
 
+    # Journalisation de la connexion (audit complet, lu par le dashboard)
+    database.log_connexion(ip, request.method, request.path, response.status_code)
+
     # Détection Scan de ports / URL (Erreurs 404 répétées)
     if response.status_code == 404:
         historique_404[ip] = [t for t in historique_404[ip] if temps_actuel - t < FENETRE_TEMPS]
@@ -133,3 +141,4 @@ def get_data():
 
 if __name__ == '__main__':
     app.run(debug=True, port=5000)
+    

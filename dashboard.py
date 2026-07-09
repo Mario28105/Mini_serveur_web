@@ -1,36 +1,42 @@
 import tkinter as tk
-from tkinter import ttk,messagebox
+from tkinter import ttk, messagebox
 import sqlite3
 import threading
 import time
 
-DB_NAME= "security_logs.db"
+DB_NAME = "security_logs.db"
 
 class SecurityDashboard:
-    def __init__(self,root):
-        self.root=root
-        self.root.title("Tableau de bord desecurité - IDS local")
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Tableau de bord de sécurité - IDS local")
         self.root.geometry("900x600")
-        self.root.configure(bg="2c3e50")
+        self.root.configure(bg="#2c3e50")
 
-        self.total_alert_var=tk.StringVar(value="0")
-        self.blocked_ips_var=tk.StringVar(value="0")
-        self.total_request_var=tk.StringVar(value="0")
+        self.total_alert_var = tk.StringVar(value="0")
+        self.blocked_ips_var = tk.StringVar(value="0")
+        self.total_requests_var = tk.StringVar(value="0")
 
-        self.style=ttk.Style()
+        self.style = ttk.Style()
         self.style.theme_use("clam")
-        self.style.configure("Treeview",background="white",fieldbackground="",foreground="",font=("Helvetica",10))
-        self.style.configure("Treeview.Heading",background="",foreground="",font=("Helvetica",10,"bold"))
-        self.style.map("Treeview",background=[('selected','#')])
+        self.style.configure("Treeview", background="white", fieldbackground="white", foreground="black", font=("Helvetica", 10))
+        self.style.configure("Treeview.Heading", background="#34495e", foreground="white", font=("Helvetica", 10, "bold"))
+        self.style.map("Treeview", background=[('selected', '#2980b9')])
 
-        stats_frame= tk.Frame(self.root, bg="#2c3e50")
-        stats_frame.pack(pady=20,fill=tk.X,padx=20)
+        stats_frame = tk.Frame(self.root, bg="#2c3e50")
+        stats_frame.pack(pady=20, fill=tk.X, padx=20)
 
-        card_opts= {"font":("Helvetica",12,"bold"),"bg":"#34495e","fg":"#ecf0f1","bd":2,"relief":"groove","width":22,"height":3}
+        card_opts = {"font": ("Helvetica", 12, "bold"), "bg": "#34495e", "fg": "#ecf0f1", "bd": 2, "relief": "groove", "width": 22, "height": 3}
 
-        lbl_blocked= tk.Label(stats_frame,text="IPs Bloquées\n",**card_opts)
-        lbl_blocked.grid(row=0,column=1,padx=10)
-        lbl_blocked_val= tk.Labelabel(stats_frame, textvariable=self.blocked_ips_var, font=("Helvetica", 14,"bold"), bg="#34495e", fg="#f1c40f")
+        # --- Carte : Alertes totales (manquait dans la version originale) ---
+        lbl_alerts = tk.Label(stats_frame, text="Alertes Totales\n", **card_opts)
+        lbl_alerts.grid(row=0, column=0, padx=10)
+        lbl_alerts_val = tk.Label(stats_frame, textvariable=self.total_alert_var, font=("Helvetica", 14, "bold"), bg="#34495e", fg="#e74c3c")
+        lbl_alerts_val.place(x=80, y=35)
+
+        lbl_blocked = tk.Label(stats_frame, text="IPs Bloquées\n", **card_opts)
+        lbl_blocked.grid(row=0, column=1, padx=10)
+        lbl_blocked_val = tk.Label(stats_frame, textvariable=self.blocked_ips_var, font=("Helvetica", 14, "bold"), bg="#34495e", fg="#f1c40f")
         lbl_blocked_val.place(x=315, y=35)
 
         lbl_requests = tk.Label(stats_frame, text="Requêtes Analysées\n", **card_opts)
@@ -44,7 +50,7 @@ class SecurityDashboard:
 
         columns = ("id", "horodatage", "ip", "type", "description")
         self.tree = ttk.Treeview(table_frame, columns=columns, show="headings")
-        
+
         self.tree.heading("id", text="ID")
         self.tree.heading("horodatage", text="Horodatage")
         self.tree.heading("ip", text="Adresse IP")
@@ -59,7 +65,7 @@ class SecurityDashboard:
 
         scrollbar = ttk.Scrollbar(table_frame, orient=tk.VERTICAL, command=self.tree.yview)
         self.tree.configure(yscrollcommand=scrollbar.set)
-        
+
         self.tree.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
 
@@ -147,7 +153,7 @@ class SecurityDashboard:
                 messagebox.showerror("Erreur", f"Impossible de vider la base : {e}")
 
 # --- BLOC DE LANCEMENT ---
-if _name_ == "_main_":
+if __name__ == "__main__":
     root = tk.Tk()
     app = SecurityDashboard(root)
     root.mainloop()
