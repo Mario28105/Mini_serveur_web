@@ -22,10 +22,13 @@ Installer Flask :
 ```
 pip install flask
 ```
+### 2. Installer la bibliothèque
+Exécutez la commande suivante dans votre terminal pour installer le module requis :
 
+pip install requests
 ---
 
-## 2. Lancer le serveur (Terminal 1)
+## 3. Lancer le serveur (Terminal 1)
 
 ```
 cd C:\Users\WINDOWS 10\Documents\Mini_serveur_web
@@ -38,7 +41,7 @@ Ne pas fermer cette fenêtre — elle doit rester ouverte tant que le serveur to
 
 ---
 
-## 3. Lancer le tableau de bord (Terminal 2, nouvelle fenêtre)
+## 4. Lancer le tableau de bord (Terminal 2, nouvelle fenêtre)
 
 ```
 cd C:\Users\WINDOWS 10\Documents\Mini_serveur_web
@@ -50,21 +53,21 @@ Attendu : une fenêtre graphique avec 3 cartes (Alertes Totales, IPs Bloquées, 
 
 ---
 
-## 4. Tests dans le navigateur
+## 5. Tests dans le navigateur
 
 Ouvrir un navigateur et tester chaque adresse une par une :
 
 | Adresse | Résultat attendu |
 |---|---|
-| `http://127.0.0.1:5000/` | Affiche "Projet fin d'année." |
-| `http://127.0.0.1:5000/api/data` | Affiche du JSON |
-| `http://127.0.0.1:5000/admin` | Erreur 403 (ressource interdite) |
+| `http://127.0.0.1:5000/` | Affiche "Serveur IDS actif." |
+| `http://127.0.0.1:5000/api/data` | Affiche "Données accessibles" |
+| `http://127.0.0.1:5000/admin` | Erreur 404 (génère un scan suspect si répétée 3 fois) |
 
 Après chaque test, regarder la fenêtre du dashboard : les compteurs et le tableau doivent se mettre à jour.
 
 ---
 
-## 5. Test du blocage par répétition (Brute force / DDoS)
+## 6. Test du blocage par répétition (Brute force / DDoS)
 
 Rafraîchir rapidement (F5 en boucle, 6 à 8 fois en quelques secondes) sur :
 ```
@@ -74,7 +77,7 @@ Attendu : les premières requêtes passent (200), puis ça bascule en 403. Une a
 
 ---
 
-## 6. Test du scan de vulnérabilités (erreurs 404 répétées)
+## 7. Test du scan de vulnérabilités (erreurs 404 répétées)
 
 Visiter 3 pages qui n'existent pas, à la suite :
 ```
@@ -86,7 +89,7 @@ Attendu : après la 3e erreur 404, une alerte "SCAN DE VULNÉRABILITÉS / PORTS"
 
 ---
 
-## 7. Vérifier la base de données directement (Terminal 3)
+## 8. Vérifier la base de données directement (Terminal 3)
 
 ```
 cd C:\Users\WINDOWS 10\Documents\Mini_serveur_web
@@ -98,7 +101,7 @@ Ceci insère une ligne de test et confirme que `security_logs.db` est accessible
 
 ---
 
-## 8. Tester depuis un autre PC (même réseau Wi-Fi/local)
+## 9. Tester depuis un autre PC (même réseau Wi-Fi/local)
 
 **a) Modifier la dernière ligne de `app.py`** pour écouter sur toutes les interfaces réseau :
 ```python
@@ -123,7 +126,7 @@ http://192.168.1.XX:5000/
 
 ---
 
-## 9. Nettoyer les fichiers de logs entre deux sessions de test
+## 10. Nettoyer les fichiers de logs entre deux sessions de test
 
 Fermer le serveur (`Ctrl+C` dans le Terminal 1) avant toute suppression, puis :
 
@@ -136,7 +139,7 @@ Les deux fichiers seront recréés automatiquement (vides) au prochain lancement
 
 ---
 
-## 10. Arrêter proprement
+## 11. Arrêter proprement
 
 Dans chaque terminal où un script tourne (`app.py`, `dashboard.py`) :
 ```
