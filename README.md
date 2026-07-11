@@ -59,7 +59,7 @@ Ouvrir un navigateur et tester chaque adresse une par une :
 
 | Adresse | Résultat attendu |
 |---|---|
-| `http://127.0.0.1:5000/` | Affiche "Serveur IDS actif." |
+| `http://127.0.0.1:5000/` | Affiche "Projet fin d'année." |
 | `http://127.0.0.1:5000/api/data` | Affiche "Données accessibles" |
 | `http://127.0.0.1:5000/admin` | Erreur 404 (génère un scan suspect si répétée 3 fois) |
 
